@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">zChiLucxs Studio</string>
+    <string name="studio_tagline">Creative Photo, Banner &amp; Graphic Suite</string>
+    <string name="guest_mode_label">Guest Mode</string>
+    <string name="member_mode_label">Member Mode</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="export_success">Exported to Gallery</string>
+    <string name="export_error">Failed to export image</string>
+</resources>

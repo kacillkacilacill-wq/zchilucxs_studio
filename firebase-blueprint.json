@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Member profile metadata and cloud export preference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the member."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the member."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the member."
+        },
+        "preferredFormat": {
+          "type": "string",
+          "enum": ["PNG", "JPG", "WEBP"],
+          "description": "Default export format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "preferredFormat", "createdAt", "updatedAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Saved creative design project metadata and configuration map.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "editorType": {
+          "type": "string",
+          "enum": ["PHOTO", "BANNER", "TEXT", "BACKGROUND", "COLOR"],
+          "description": "Target studio editor type."
+        },
+        "canvasWidth": {
+          "type": "integer",
+          "description": "Canvas width in pixels."
+        },
+        "canvasHeight": {
+          "type": "integer",
+          "description": "Canvas height in pixels."
+        },
+        "accentHex": {
+          "type": "string",
+          "description": "Primary accent hex color for preview card."
+        },
+        "layerCount": {
+          "type": "integer",
+          "description": "Number of layers or active adjustments."
+        },
+        "summaryText": {
+          "type": "string",
+          "description": "Short project summary."
+        },
+        "config": {
+          "type": "object",
+          "description": "Structured map of project design parameters and layers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "editorType", "canvasWidth", "canvasHeight", "accentHex", "layerCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private member profile document."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "User-owned cloud design projects for Member Mode."
+    }
+  }
+}

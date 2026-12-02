@@ -1,0 +1,6 @@
+{
+  "name": "zChiLucxs Studio",
+  "description": "Platform editing foto, banner, poster, teks, background, warna, dan alat gambar profesional dengan mode Guest dan Member.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
